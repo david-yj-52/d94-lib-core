@@ -38,7 +38,8 @@ public class GsUserModel extends BaseModel {
 	@Column(name = "AVATAR_URL", length = 500)
 	private String avatarUrl;
 
-	@Column(name = "PWD_HASH", length = 255, nullable = false)
+	/** 소셜 전용 가입자는 NULL (비밀번호 로그인 불가) */
+	@Column(name = "PWD_HASH", length = 255)
 	private String pwdHash;
 
 }
