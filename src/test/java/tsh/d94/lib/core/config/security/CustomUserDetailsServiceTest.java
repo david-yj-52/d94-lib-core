@@ -52,6 +52,17 @@ class CustomUserDetailsServiceTest {
 	}
 
 	@Test
+	void loads_social_only_user_without_password() {
+		GsUserModel user = GsUserModel.builder().objId("user-2").email("social@example.com").tenant("T").build();
+		when(userRepo.findByEmail("social@example.com")).thenReturn(Optional.of(user));
+		when(userRoleRepo.findActiveRoleNames("user-2")).thenReturn(List.of());
+
+		UserDetails details = service.loadUserByUsername("social@example.com");
+
+		assertThat(details.getPassword()).isEmpty();
+	}
+
+	@Test
 	void throws_when_user_not_found() {
 		when(userRepo.findByEmail("none@example.com")).thenReturn(Optional.empty());
 

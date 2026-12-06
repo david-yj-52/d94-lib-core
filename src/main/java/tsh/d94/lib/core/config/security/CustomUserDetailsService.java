@@ -28,7 +28,8 @@ public class CustomUserDetailsService implements UserDetailsService {
 
 		return new D94UserDetails(
 			user.getEmail(),
-			user.getPwdHash(),
+			// 소셜 전용 가입자는 PWD_HASH 가 NULL — Spring User 는 null 비밀번호를 거부하므로 "" (어떤 BCrypt 비교도 통과 못 함)
+			user.getPwdHash() == null ? "" : user.getPwdHash(),
 			authorities(user.getObjId()),
 			user.getObjId(),
 			user.getTenant()
